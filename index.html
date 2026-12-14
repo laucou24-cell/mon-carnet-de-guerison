@@ -469,6 +469,19 @@
                         </span>
                     </div>
 
+                    <!-- MOT DOUX QUI SE RENOUVELLE À CHAQUE CHANGEMENT DE PAGE / ONGLET -->
+                    <div class="mx-5 sm:mx-10 mt-5 px-4 py-3 rounded-2xl bg-gradient-to-r from-honey-100/80 via-parchment-50 to-terracotta-100/40 border border-gold-400/35 flex items-center justify-between gap-3 shadow-2xs">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl shrink-0">💌</span>
+                            <p id="page-affirmation-text" class="font-serif italic text-xs sm:text-sm text-ink-900 leading-relaxed">
+                                Tu mérites un amour calme, sûr et réciproque — à commencer par celui que tu t'offres aujourd'hui.
+                            </p>
+                        </div>
+                        <button type="button" onclick="rotatePageAffirmation()" title="Lire une autre pensée douce" class="shrink-0 text-xs font-hand text-lg text-bordeaux-700 hover:text-bordeaux-800 px-2 py-0.5 rounded-lg hover:bg-honey-100 transition-colors cursor-pointer">
+                            ↻ Encore
+                        </button>
+                    </div>
+
                     <!-- =========================================================
                          ONGLET 1 : PAGE DU JOUR (CHECK-IN + ÉCRITURE ÉVOLUTIVE)
                          ========================================================= -->
@@ -501,29 +514,39 @@
 
                             <!-- Question 1 du Check-in : Météo du cœur -->
                             <div class="space-y-3">
-                                <label class="block font-serif text-lg font-semibold text-ink-900">
-                                    1. Comment se porte ton cœur aujourd'hui ?
-                                </label>
+                                <div>
+                                    <label class="block font-serif text-lg font-semibold text-ink-900">
+                                        1. Quelle est la météo de ton cœur aujourd'hui ?
+                                    </label>
+                                    <p class="text-xs text-ink-500 mt-0.5">
+                                        Choisis ce qui ressemble le plus à ton humeur du moment, tout en douceur :
+                                    </p>
+                                </div>
                                 <div class="grid grid-cols-5 gap-2 sm:gap-3" id="mood-scale-buttons">
-                                    <button type="button" onclick="selectMoodScore(1)" data-score="1" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                    <button type="button" onclick="selectMoodScore(1)" data-score="1" class="mood-score-btn p-2.5 sm:p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
                                         <span class="text-2xl">🌧️</span>
-                                        <span class="text-[11px] font-semibold text-ink-700">Très lourd</span>
+                                        <span class="text-[11px] font-bold text-ink-900">Un peu lourd</span>
+                                        <span class="text-[10px] text-ink-500 hidden sm:inline leading-tight">Besoin de douceur</span>
                                     </button>
-                                    <button type="button" onclick="selectMoodScore(2)" data-score="2" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                    <button type="button" onclick="selectMoodScore(2)" data-score="2" class="mood-score-btn p-2.5 sm:p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
                                         <span class="text-2xl">🌥️</span>
-                                        <span class="text-[11px] font-semibold text-ink-700">Fragile</span>
+                                        <span class="text-[11px] font-bold text-ink-900">Cœur fragile</span>
+                                        <span class="text-[10px] text-ink-500 hidden sm:inline leading-tight">À fleur de peau</span>
                                     </button>
-                                    <button type="button" onclick="selectMoodScore(3)" data-score="3" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-honey-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
-                                        <span class="text-2xl">🍂</span>
-                                        <span class="text-[11px] font-semibold text-ink-700">En chemin</span>
+                                    <button type="button" onclick="selectMoodScore(3)" data-score="3" class="mood-score-btn p-2.5 sm:p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-honey-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                        <span class="text-2xl">⛅</span>
+                                        <span class="text-[11px] font-bold text-ink-900">En équilibre</span>
+                                        <span class="text-[10px] text-ink-500 hidden sm:inline leading-tight">Ça va doucement</span>
                                     </button>
-                                    <button type="button" onclick="selectMoodScore(4)" data-score="4" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-honey-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                    <button type="button" onclick="selectMoodScore(4)" data-score="4" class="mood-score-btn p-2.5 sm:p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-honey-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
                                         <span class="text-2xl">🌤️</span>
-                                        <span class="text-[11px] font-semibold text-ink-700">Apaisée</span>
+                                        <span class="text-[11px] font-bold text-ink-900">Plus sereine</span>
+                                        <span class="text-[10px] text-ink-500 hidden sm:inline leading-tight">Le calme revient</span>
                                     </button>
-                                    <button type="button" onclick="selectMoodScore(5)" data-score="5" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-honey-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                    <button type="button" onclick="selectMoodScore(5)" data-score="5" class="mood-score-btn p-2.5 sm:p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-honey-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
                                         <span class="text-2xl">☀️</span>
-                                        <span class="text-[11px] font-semibold text-ink-700">Lumineuse</span>
+                                        <span class="text-[11px] font-bold text-ink-900">Cœur léger</span>
+                                        <span class="text-[10px] text-ink-500 hidden sm:inline leading-tight">Belle énergie</span>
                                     </button>
                                 </div>
                             </div>
@@ -853,6 +876,22 @@
             rain: "🌧️ Écoute le calme autour de toi. Comme la pluie lave les vitres, tes mots apaisent doucement tes pensées."
         };
 
+        // Collection de petits mots doux & valorisants qui tournent à chaque page
+        const GENTLE_AFFIRMATIONS = [
+            "Tu mérites un amour calme, sûr et réciproque — à commencer par celui que tu t'offres aujourd'hui.",
+            "Ce n'est pas parce qu'il n'a pas su voir ta valeur que tu en as moins. Ton cœur reste précieux.",
+            "Prendre le temps de guérir est la plus belle preuve de respect envers toi-même.",
+            "Chaque jour où tu te choisis un peu plus, tu te rapproches de la paix que tu mérites.",
+            "Tu as le droit d'avoir des jours plus sensibles : tu es en train de te reconstruire, pas de reculer.",
+            "Ton cœur a déjà traversé des tempêtes et il sait toujours comment retrouver le soleil.",
+            "Tu n'as rien perdu en laissant partir quelqu'un qui ne savait pas prendre soin de toi.",
+            "La douceur que tu cherchais chez lui existe déjà en toi, et elle t'appartient.",
+            "Sois fière de chaque petit pas : même ouvrir ce carnet aujourd'hui est un acte de courage.",
+            "Bientôt, cette histoire ne sera plus une douleur, mais simplement la preuve de ta force."
+        ];
+
+        let affirmationIndex = 0;
+
         // Les 4 Chapitres de Guérison
         const CHAPTERS = [
             {
@@ -1050,6 +1089,7 @@
             loadJournalData();
             refreshCoverAndOwner();
             setCozyMood(journalData.cozyMood || 'tea', false);
+            rotatePageAffirmation(true);
             refreshCheckinCover();
             updateTabCounts();
 
@@ -1168,6 +1208,7 @@
                 document.getElementById('closed-book-view').classList.add('hidden');
                 wrapper.classList.remove('is-opening');
                 document.getElementById('open-book-view').classList.remove('hidden');
+                rotatePageAffirmation();
                 refreshCheckinCover();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }, 520);
@@ -1175,26 +1216,48 @@
 
         function closeBook() {
             saveJournalData();
+            refreshCoverAndOwner();
             document.getElementById('open-book-view').classList.add('hidden');
             document.getElementById('closed-book-view').classList.remove('hidden');
-            refreshCoverAndOwner();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function setCozyMood(moodKey, persist = true) {
-            journalData.cozyMood = moodKey;
+            const validMood = COZY_AMBIANCES[moodKey] ? moodKey : 'tea';
+            journalData.cozyMood = validMood;
             if (persist) saveJournalData();
 
-            document.getElementById('cozy-banner-text').textContent = COZY_AMBIANCES[moodKey] || COZY_AMBIANCES.tea;
+            const banner = document.getElementById('cozy-banner-text');
+            if (banner) {
+                banner.textContent = COZY_AMBIANCES[validMood];
+            }
 
             document.querySelectorAll('.cozy-pill').forEach(btn => {
                 btn.classList.remove('bg-gold-500/25', 'text-gold-200', 'font-semibold');
                 btn.classList.add('text-gold-200/80');
             });
-            const activeBtn = document.getElementById(`cozy-btn-${moodKey}`);
+
+            const activeBtn = document.getElementById(`cozy-btn-${validMood}`);
             if (activeBtn) {
                 activeBtn.classList.add('bg-gold-500/25', 'text-gold-200', 'font-semibold');
                 activeBtn.classList.remove('text-gold-200/80');
+            }
+        }
+
+        function rotatePageAffirmation(randomStart = false) {
+            if (randomStart) {
+                affirmationIndex = Math.floor(Math.random() * GENTLE_AFFIRMATIONS.length);
+            } else {
+                affirmationIndex = (affirmationIndex + 1) % GENTLE_AFFIRMATIONS.length;
+            }
+            const el = document.getElementById('page-affirmation-text');
+            if (el) {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.textContent = GENTLE_AFFIRMATIONS[affirmationIndex];
+                    el.style.transition = 'opacity 0.35s ease';
+                    el.style.opacity = '1';
+                }, 140);
             }
         }
 
@@ -1316,6 +1379,7 @@
         }
 
         function openTodayJournalPage(persistDraftState = true) {
+            rotatePageAffirmation();
             const chapterNum = computeCurrentChapter();
             const chapterObj = CHAPTERS.find(c => c.id === chapterNum);
             const emotionKey = journalData.draftCheckin.emotionState || 'manque';
@@ -1399,6 +1463,7 @@
         }
 
         function backToCheckin() {
+            rotatePageAffirmation();
             journalData.draftPage.isWriting = false;
             saveJournalData();
             document.getElementById('writing-page-panel').classList.add('hidden');
@@ -1478,6 +1543,7 @@
          * Navigation entre les 4 onglets latéraux façon agenda secret
          */
         function switchTab(tabName) {
+            rotatePageAffirmation();
             const views = ['today', 'history', 'evolution', 'sos'];
             views.forEach(v => {
                 document.getElementById(`view-${v}`).classList.add('hidden');
@@ -1534,7 +1600,7 @@
             }
 
             exportBtn.classList.remove('hidden');
-            const moodEmojis = ["", "🌧️ Très lourd", "🌥️ Fragile", "🍂 En chemin", "🌤️ Apaisée", "☀️ Lumineuse"];
+            const moodEmojis = ["", "🌧️ Un peu lourd (1/5)", "🌥️ Cœur fragile (2/5)", "⛅ En équilibre (3/5)", "🌤️ Plus sereine (4/5)", "☀️ Cœur léger (5/5)"];
             const reversed = [...journalData.entries].map((entry, index) => ({ ...entry, pageNum: index + 1 })).reverse();
 
             container.innerHTML = reversed.map(entry => {
@@ -1619,7 +1685,7 @@
                 const avg = (journalData.entries.reduce((s, e) => s + e.moodScore, 0) / journalData.entries.length).toFixed(1);
                 avgBadge.textContent = `Humeur moyenne : ${avg} / 5`;
 
-                const scoreIcons = ["", "🌧️", "🌥️", "🍂", "🌤️", "☀️"];
+                const scoreIcons = ["", "🌧️", "🌥️", "⛅", "🌤️", "☀️"];
                 const barColors = ["", "bg-bordeaux-700", "bg-terracotta-500", "bg-honey-500", "bg-gold-500", "bg-pine-600"];
 
                 chartEl.innerHTML = journalData.entries.map((entry, idx) => {
