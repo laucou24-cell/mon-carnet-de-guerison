@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Carnet de Guérison — Journal intime secret</title>
+    
+    <!-- Polices littéraires et manuscrites : Playfair Display (dorures couverture), Lora (lecture intime), Caveat (écriture), Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        serif: ['"Lora"', 'Georgia', 'serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        bordeaux: {
+                            600: '#7B2838',
+                            700: '#631D2B',
+                            800: '#4F1521',
+                            900: '#3B0E17',
+                        },
+                        gold: {
+                            200: '#F5E4BE',
+                            300: '#EBD094',
+                            400: '#DFB968',
+                            500: '#C59B43',
+                            600: '#9E7727',
+                        },
+                        parchment: {
+                            50: '#FFFDF9',
+                            100: '#FDF8F0',
+                            200: '#F6EDE0',
+                            300: '#E8DAC6',
+                            line: '#E6D8C5',
+                        },
+                        ink: {
+                            900: '#2E1F1D',
+                            700: '#573F3B',
+                            500: '#876B66',
+                        },
+                        terracotta: {
+                            100: '#F8E7E1',
+                            500: '#B85D43',
+                            600: '#9C4830',
+                        },
+                        honey: {
+                            100: '#FBF0D9',
+                            500: '#C88A36',
+                            600: '#A66E22',
+                        },
+                        plum: {
+                            100: '#F2E6EE',
+                            500: '#824D69',
+                            600: '#683952',
+                        },
+                        pine: {
+                            100: '#E7EFEA',
+                            600: '#4D6B58',
+                            700: '#3B5444',
+                        }
+                    },
+                    boxShadow: {
+                        'book-closed': '0 30px 65px -12px rgba(0, 0, 0, 0.72), 0 12px 25px -8px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 235, 195, 0.25)',
+                        'book-open': '0 28px 60px -10px rgba(0, 0, 0, 0.65), 0 8px 20px -6px rgba(0, 0, 0, 0.4)',
+                        'page-inner': 'inset 22px 0 36px -22px rgba(46, 31, 29, 0.22), 0 2px 12px rgba(46, 31, 29, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ambiance table en bois chaleureux éclairée à la bougie */
+        body {
+            background-color: #1D120E;
+            background-image: 
+                radial-gradient(circle at 22% 20%, rgba(235, 178, 92, 0.19) 0%, rgba(138, 68, 34, 0.11) 35%, rgba(15, 8, 6, 0.92) 100%),
+                repeating-linear-gradient(92deg, rgba(62, 34, 22, 0.35) 0px, rgba(44, 22, 14, 0.35) 3px, rgba(28, 14, 9, 0.45) 6px, rgba(52, 28, 18, 0.35) 14px),
+                linear-gradient(180deg, #2A1912 0%, #180D09 100%);
+            color: #2E1F1D;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Perspective 3D pour l'ouverture réaliste de la couverture */
+        .book-stage {
+            perspective: 1900px;
+        }
+
+        .book-cover-3d {
+            transform-style: preserve-3d;
+            transform-origin: left center;
+            transition: transform 0.85s cubic-bezier(0.32, 0.05, 0.25, 1), opacity 0.65s ease;
+        }
+
+        .book-cover-3d.is-opening {
+            transform: rotateY(-108deg) scale(0.98);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Cuir bordeaux pleine fleur avec relief grainé et lumière rasante */
+        .bordeaux-leather {
+            background-color: #4D131F;
+            background-image:
+                radial-gradient(ellipse at 26% 18%, rgba(168, 56, 76, 0.38) 0%, transparent 58%),
+                radial-gradient(ellipse at 85% 88%, rgba(22, 3, 8, 0.72) 0%, transparent 62%),
+                linear-gradient(135deg, rgba(255, 226, 185, 0.07) 0%, rgba(0, 0, 0, 0.25) 100%);
+            position: relative;
+        }
+
+        /* Superposition du grain de cuir organique généré par filtre SVG */
+        .leather-grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leatherNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23ffd8b8' surfaceScale='1.6'%3E%3CfeDistantLight azimuth='45' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leatherNoise)' opacity='0.24'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        /* Dos de reliure arrondi avec 4 nerfs saillants */
+        .book-spine-realistic {
+            background: linear-gradient(90deg,
+                #24060C 0%,
+                #5E1927 22%,
+                #782435 42%,
+                #47101B 74%,
+                #22050B 92%,
+                #160206 100%
+            );
+            box-shadow: inset -2px 0 6px rgba(0,0,0,0.65), inset 2px 0 4px rgba(255,215,175,0.14);
+        }
+
+        .spine-rib {
+            height: 11px;
+            background: linear-gradient(180deg,
+                rgba(255, 210, 170, 0.22) 0%,
+                rgba(110, 30, 46, 0.65) 35%,
+                rgba(26, 4, 9, 0.85) 85%,
+                rgba(0, 0, 0, 0.9) 100%
+            );
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.55), 0 -1px 1px rgba(255, 220, 180, 0.12);
+            border-top: 1px solid rgba(223, 185, 104, 0.22);
+            border-bottom: 1px solid rgba(223, 185, 104, 0.18);
+        }
+
+        /* Surpiqûre sellier dorée réaliste */
+        .saddle-stitching {
+            border: 1.5px dashed rgba(228, 190, 112, 0.55);
+            box-shadow: 0 1px 0 rgba(20, 3, 7, 0.8), inset 0 1px 0 rgba(20, 3, 7, 0.8);
+        }
+
+        /* Gravure à froid (blind debossing) dans le cuir */
+        .blind-deboss-frame {
+            border: 1px solid rgba(24, 4, 8, 0.65);
+            box-shadow: inset 0 1px 2px rgba(18, 2, 5, 0.75), 0 1px 0 rgba(255, 210, 175, 0.12);
+        }
+
+        /* Effet dorure à chaud en relief véritable */
+        .gold-foil-embossed {
+            background: linear-gradient(165deg, #FFF1CE 0%, #E7C373 32%, #B6862C 54%, #F2D68D 78%, #9C6E1E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 1.5px 0px rgba(24, 3, 8, 0.95)) drop-shadow(0px -0.5px 0px rgba(255, 236, 190, 0.35));
+        }
+
+        /* Étiquette en papier vergé crème collée sur le cuir */
+        .verge-paper-label {
+            background-color: #F7EFE1;
+            background-image:
+                repeating-linear-gradient(0deg, rgba(135, 107, 102, 0.05) 0px, rgba(135, 107, 102, 0.05) 1px, transparent 1px, transparent 4px),
+                radial-gradient(circle at 50% 50%, #FBF5EA 0%, #EDE0CA 100%);
+            box-shadow:
+                0 3px 8px rgba(18, 3, 6, 0.55),
+                0 1px 2px rgba(0, 0, 0, 0.4),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+        }
+
+        /* Fermoir en cuir + bouton-pression en laiton vieilli */
+        .leather-strap-realistic {
+            background: linear-gradient(180deg, #641B2A 0%, #48101C 50%, #330912 100%);
+            box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 215, 175, 0.25);
+        }
+
+        .antique-brass-snap {
+            background: radial-gradient(circle at 35% 32%, #F9E5B2 0%, #CFA047 45%, #87601B 82%, #593D0E 100%);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 250, 230, 0.7);
+        }
+
+        /* Ruban marque-page en satin qui dépasse en bas */
+        .satin-bookmark-tail {
+            background: linear-gradient(90deg, #6E1828 0%, #9E2A3F 45%, #5C111F 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+            box-shadow: 2px 6px 12px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Tranche épaisse de centaines de pages crème empilées */
+        .realistic-page-block {
+            background: repeating-linear-gradient(
+                to right,
+                #F8EFE0 0px,
+                #EFE1CA 1.5px,
+                #DFCEB2 3px,
+                #F5EAD8 4.5px
+            );
+            box-shadow: inset 4px 0 8px rgba(46, 31, 29, 0.25), 6px 10px 22px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Lignes d'écriture de cahier intime */
+        .lined-textarea {
+            background-color: transparent;
+            background-image: linear-gradient(to bottom, transparent 31px, #E6D8C5 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+            padding-top: 4px;
+        }
+
+        .lined-textarea:focus {
+            background-image: linear-gradient(to bottom, transparent 31px, #D6B485 32px);
+        }
+
+        /* Marge rose ancien / terracotta à gauche des pages */
+        .journal-margin-line {
+            border-left: 1.5px solid rgba(156, 72, 48, 0.26);
+        }
+
+        /* Animations fluides */
+        .book-open-anim {
+            animation: bookOpen 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes bookOpen {
+            from { opacity: 0; transform: scale(0.97) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .page-turn {
+            animation: pageTurn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes pageTurn {
+            from { opacity: 0; transform: translateX(6px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Respiration SOS apaisante */
+        @keyframes sosBreathe {
+            0%, 100% { transform: scale(0.82); background-color: rgba(156, 72, 48, 0.16); }
+            50% { transform: scale(1.16); background-color: rgba(200, 138, 54, 0.25); }
+        }
+        .sos-breathing {
+            animation: sosBreathe 8s infinite ease-in-out;
+        }
+
+        /* Barre de défilement discrète */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #F6EDE0; }
+        ::-webkit-scrollbar-thumb { background: #D4C1A8; border-radius: 999px; }
+    </style>
+</head>
+<body class="min-h-screen py-5 sm:py-9 px-3 sm:px-6 flex flex-col items-center justify-center">
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =========================================================================
+         MODALE SECOURS : SAUVEGARDE / RESTAURATION MANUELLE (SI IFRAMED / SAFARI)
+         ========================================================================= -->
+    <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-parchment-100 border-2 border-gold-500/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-parchment-300 pb-3">
+                <h3 class="font-display text-xl font-bold text-bordeaux-800">Coffre de sauvegarde</h3>
+                <button onclick="closeBackupModal()" class="text-ink-500 hover:text-bordeaux-700 text-lg font-bold px-2 cursor-pointer">✕</button>
+            </div>
+            <p class="font-serif text-xs sm:text-sm text-ink-700 leading-relaxed">
+                Ton carnet s'enregistre automatiquement à chaque mot. Si tu changes de téléphone ou si ton navigateur efface sa mémoire, utilise ces boutons pour garder une copie secrète :
+            </p>
+            <div class="space-y-3">
+                <button onclick="downloadBackupFile()" class="w-full py-3 px-4 rounded-xl bg-bordeaux-700 hover:bg-bordeaux-800 text-gold-200 font-serif font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <span>📥</span>
+                    <span>Télécharger une copie de mon carnet (.json)</span>
+                </button>
+                <label class="w-full py-3 px-4 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-ink-900 font-serif font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <span>📤</span>
+                    <span>Restaurer un fichier sauvegardé</span>
+                    <input type="file" accept=".json" onchange="restoreBackupFile(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         VUE 0 : COUVERTURE PHOTORÉALISTE EN CUIR BORDEAUX POSÉE SUR LA TABLE
+         ========================================================================= -->
+    <div id="closed-book-view" class="w-full max-w-[460px] my-auto book-stage select-none">
+        <div id="book-3d-wrapper" class="book-cover-3d relative mx-auto">
+
+            <!-- Ombre portée réaliste du livre posé sur la table en bois -->
+            <div class="absolute -bottom-5 inset-x-3 h-10 bg-black/80 blur-xl rounded-full pointer-events-none"></div>
+
+            <!-- Ruban marque-page en satin qui dépasse en bas du livre -->
+            <div class="satin-bookmark-tail w-6 h-14 absolute -bottom-10 left-16 z-0"></div>
+
+            <!-- Tranche droite épaisse : centaines de pages crème empilées -->
+            <div class="absolute top-3 bottom-3 -right-3.5 w-4.5 rounded-r-xl realistic-page-block border-y border-r border-parchment-300 z-0"></div>
+
+            <!-- Corps principal du livre en cuir bordeaux pleine fleur -->
+            <div onclick="handleCoverClick(event)" class="bordeaux-leather rounded-r-2xl rounded-l-lg shadow-[0_28px_55px_rgba(0,0,0,0.82),inset_0_1px_1px_rgba(255,225,190,0.28)] border border-[#2A060D] relative overflow-hidden cursor-pointer group">
+                
+                <!-- Texture grain de cuir organique -->
+                <div class="leather-grain-overlay absolute inset-0 z-10"></div>
+
+                <!-- Dos de reliure arrondi avec 4 nerfs saillants à gauche -->
+                <div class="book-spine-realistic absolute inset-y-0 left-0 w-9 sm:w-11 z-10 flex flex-col justify-between py-14">
+                    <div class="spine-rib w-full"></div>
+                    <div class="spine-rib w-full"></div>
+                    <div class="spine-rib w-full"></div>
+                    <div class="spine-rib w-full"></div>
+                </div>
+
+                <!-- Rainure d'articulation (mors du livre) -->
+                <div class="absolute inset-y-0 left-9 sm:left-11 w-2 bg-gradient-to-r from-black/75 via-black/25 to-white/10 z-10 pointer-events-none"></div>
+
+                <!-- Fermoir en cuir bordeaux + bouton-pression laiton sur la tranche droite -->
+                <button type="button" onclick="openBook(event)" title="Défaire le fermoir et ouvrir le carnet" class="leather-strap-realistic absolute right-0 top-1/2 -translate-y-1/2 z-30 py-3.5 pl-4 pr-3.5 rounded-l-full border-y border-l border-gold-400/40 flex items-center gap-2.5 transition-transform duration-300 group-hover:-translate-x-1 cursor-pointer">
+                    <span class="w-5 h-5 rounded-full antique-brass-snap flex items-center justify-center">
+                        <span class="w-2 h-2 rounded-full border border-[#593D0E]/60"></span>
+                    </span>
+                </button>
+
+                <!-- Zone intérieure de la couverture avec double surpiqûre dorée -->
+                <div class="ml-11 sm:ml-13 mr-3.5 my-3.5 saddle-stitching rounded-r-xl rounded-l-sm p-2.5 sm:p-3.5 relative z-20">
+                    
+                    <!-- Cadre gravé à froid (blind debossing) dans le cuir -->
+                    <div class="blind-deboss-frame rounded-lg px-5 sm:px-7 py-8 sm:py-10 min-h-[500px] sm:min-h-[545px] flex flex-col items-center justify-between text-center relative">
+                        
+                        <!-- Ornement florale discret gravé & doré en haut -->
+                        <div class="space-y-2">
+                            <svg class="w-24 h-6 mx-auto opacity-85" viewBox="0 0 120 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 14H46M74 14H110" stroke="#D9B15F" stroke-width="0.9" stroke-linecap="round"/>
+                                <path d="M60 4L63 11L70 14L63 17L60 24L57 17L50 14L57 11L60 4Z" fill="#E5C170"/>
+                                <circle cx="42" cy="14" r="1.5" fill="#D9B15F"/>
+                                <circle cx="78" cy="14" r="1.5" fill="#D9B15F"/>
+                            </svg>
+                            <p class="text-[10px] uppercase tracking-[0.32em] text-gold-300/75 font-sans">
+                                Journal Intime &amp; Secret
+                            </p>
+                        </div>
+
+                        <!-- Titre principal doré à chaud en relief -->
+                        <div class="space-y-4 my-auto py-3">
+                            <h1 class="font-display text-3xl sm:text-[42px] font-bold leading-[1.14] gold-foil-embossed tracking-wide">
+                                Mon Carnet<br>de Guérison
+                            </h1>
+                            <div class="w-20 h-px mx-auto bg-gradient-to-r from-transparent via-gold-400/80 to-transparent"></div>
+                            <p class="font-serif italic text-xs sm:text-sm text-gold-200/80 max-w-[230px] mx-auto leading-relaxed">
+                                Quelques pages à l'abri des regards pour apaiser son cœur et se retrouver.
+                            </p>
+                        </div>
+
+                        <!-- Véritable étiquette en papier vergé crème collée sur le cuir -->
+                        <div onclick="event.stopPropagation()" class="w-full max-w-[255px] verge-paper-label rounded-sm p-3.5 border border-[#C9B79C] relative transform -rotate-[0.6deg]">
+                            <div class="border border-ink-500/30 px-3 py-2.5 space-y-1">
+                                <p class="text-[9px] uppercase tracking-[0.24em] text-ink-500 font-sans font-semibold">
+                                    Ce carnet appartient à
+                                </p>
+                                <div class="flex items-center justify-center gap-1.5 border-b border-dotted border-ink-500/50 pb-0.5">
+                                    <span id="cover-owner-display" class="font-hand text-2xl sm:text-[28px] text-bordeaux-800 font-bold leading-none">
+                                        Moi-même
+                                    </span>
+                                    <button type="button" onclick="toggleOwnerEdit(event)" class="text-ink-500 hover:text-bordeaux-700 text-xs px-1 cursor-pointer" title="Écrire un prénom sur l'étiquette">
+                                        ✒️
+                                    </button>
+                                </div>
+
+                                <!-- Champ d'édition du prénom au stylo -->
+                                <div id="owner-edit-box" class="hidden pt-1.5 flex items-center gap-1">
+                                    <input type="text" id="owner-name-input" maxlength="26" placeholder="Prénom..." class="w-full px-2 py-0.5 bg-white/90 border border-ink-500/40 rounded-xs text-ink-900 font-hand text-xl outline-none">
+                                    <button type="button" onclick="saveOwnerName(event)" class="px-2 py-0.5 bg-bordeaux-700 text-gold-200 text-xs font-serif rounded-xs cursor-pointer">OK</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Indication discrète en bas de couverture (sans bouton plastique) -->
+                        <div class="pt-4 space-y-1">
+                            <p id="cover-progress-summary" class="text-[11px] font-serif italic text-gold-200/70">
+                                Carnet vierge • Prêt pour ta première page
+                            </p>
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-gold-300/65 group-hover:text-gold-200 transition-colors">
+                                Toucher le fermoir pour ouvrir ›
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         VUE 1 : CARNET OUVERT AVEC ONGLETS LATÉRAUX FAÇON AGENDA SECRET
+         ========================================================================= -->
+    <div id="open-book-view" class="hidden w-full max-w-5xl my-auto book-open-anim">
+        
+        <!-- Barre supérieure discrète : Ambiance cosy + Statut sauvegarde + Coffre + Refermer -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-2">
+            <!-- Sélecteur d'ambiance Cocon d'Hiver -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-bordeaux-900/85 border border-gold-400/25 px-3 py-1.5 rounded-full text-xs text-gold-200">
+                <span class="opacity-80 hidden sm:inline">Ambiance :</span>
+                <button onclick="setCozyMood('tea')" id="cozy-btn-tea" class="cozy-pill px-2.5 py-1 rounded-full bg-gold-500/25 text-gold-200 font-semibold transition-all cursor-pointer">
+                    🍵 Thé &amp; plaid
+                </button>
+                <button onclick="setCozyMood('candle')" id="cozy-btn-candle" class="cozy-pill px-2.5 py-1 rounded-full hover:bg-gold-500/15 text-gold-200/80 transition-all cursor-pointer">
+                    🕯️ Lueur de bougie
+                </button>
+                <button onclick="setCozyMood('rain')" id="cozy-btn-rain" class="cozy-pill px-2.5 py-1 rounded-full hover:bg-gold-500/15 text-gold-200/80 transition-all cursor-pointer">
+                    🌧️ Pluie douce
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Pastille rassurante d'enregistrement automatique -->
+                <span id="autosave-indicator" class="px-3 py-1.5 rounded-full bg-bordeaux-900/75 border border-gold-400/20 text-[11px] text-gold-200/90 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span>Enregistré</span>
+                </span>
+
+                <!-- Bouton discret de sauvegarde fichier en secours -->
+                <button onclick="openBackupModal()" title="Sauvegarder ou restaurer mon carnet" class="px-3 py-1.5 rounded-full bg-bordeaux-900/85 hover:bg-bordeaux-800 border border-gold-400/30 text-gold-200 text-xs cursor-pointer">
+                    💾
+                </button>
+
+                <!-- Bouton refermer le carnet -->
+                <button onclick="closeBook()" class="px-3.5 py-1.5 rounded-full bg-bordeaux-800 hover:bg-bordeaux-700 border border-gold-400/35 text-gold-200 text-xs font-serif flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
+                    <span>📕</span>
+                    <span>Refermer</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENEUR PRINCIPAL : COUVERTURE BORDEAUX + PAPIER CRÈME + ONGLETS LATÉRAUX À DROITE -->
+        <div class="relative flex flex-col md:flex-row items-stretch">
+            
+            <!-- RELIURE BORDEAUX EXTERNE -->
+            <div class="flex-1 bordeaux-leather p-2 sm:p-3.5 rounded-t-3xl md:rounded-l-3xl md:rounded-tr-2xl shadow-book-open border border-bordeaux-900 relative">
+                
+                <!-- Pliure centrale / reliure à gauche -->
+                <div class="hidden sm:block absolute inset-y-4 left-2 w-3 bg-gradient-to-r from-black/45 to-transparent rounded-l-xl pointer-events-none z-10"></div>
+
+                <!-- FEUILLE DE PAPIER PARCHEMIN CHAUD -->
+                <main class="bg-parchment-100 rounded-2xl shadow-page-inner min-h-[650px] relative overflow-hidden border border-parchment-300">
+                    
+                    <!-- Petit bandeau d'ambiance réconfortante en haut de la feuille -->
+                    <div class="bg-parchment-200/85 border-b border-parchment-300 px-5 sm:px-10 py-2.5 flex items-center justify-between gap-2 text-xs text-ink-700">
+                        <p id="cozy-banner-text" class="font-serif italic">
+                            🍵 Installe-toi confortablement sous ton plaid avec une boisson chaude. Ce moment n'appartient qu'à toi.
+                        </p>
+                        <span id="header-owner-tag" class="hidden sm:inline-block font-hand text-lg text-bordeaux-700 font-semibold shrink-0">
+                            Carnet de Moi-même
+                        </span>
+                    </div>
+
+                    <!-- =========================================================
+                         ONGLET 1 : PAGE DU JOUR (CHECK-IN + ÉCRITURE ÉVOLUTIVE)
+                         ========================================================= -->
+                    <section id="view-today" class="page-turn p-5 sm:p-10 lg:p-11">
+                        
+                        <!-- ÉTAPE A : CHECK-IN ÉMOTIONNEL DU JOUR -->
+                        <div id="checkin-panel" class="max-w-2xl mx-auto py-2 sm:py-4 space-y-7">
+                            <div class="text-center space-y-2 border-b border-parchment-300 pb-5">
+                                <p id="cover-date" class="font-hand text-2xl sm:text-3xl text-terracotta-600 font-semibold"></p>
+                                <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink-900">
+                                    Ouvrir la page du jour
+                                </h2>
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-honey-100 border border-gold-400/40 text-xs font-semibold text-ink-700 mt-1">
+                                    <span id="cover-chapter-badge">Chapitre 1 : Le Sevrage &amp; La Réalité</span>
+                                    <span>•</span>
+                                    <span>Page n°<span id="cover-page-num">1</span></span>
+                                </div>
+                            </div>
+
+                            <!-- Le fil du journal (mémoire intelligente des pages passées) -->
+                            <div class="bg-parchment-50 rounded-2xl p-4 sm:p-5 border border-parchment-300 shadow-xs flex items-start gap-3.5">
+                                <span class="text-2xl shrink-0">🕯️</span>
+                                <div class="space-y-1">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-bordeaux-700">Le fil de ton journal</p>
+                                    <p id="memory-echo-text" class="font-serif italic text-sm sm:text-base text-ink-900 leading-relaxed">
+                                        Bienvenue dans ton cocon intime. Ici, personne ne te juge. Chaque ligne écrite t'aide à déposer le poids du passé pour te retrouver.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Question 1 du Check-in : Météo du cœur -->
+                            <div class="space-y-3">
+                                <label class="block font-serif text-lg font-semibold text-ink-900">
+                                    1. Comment se porte ton cœur aujourd'hui ?
+                                </label>
+                                <div class="grid grid-cols-5 gap-2 sm:gap-3" id="mood-scale-buttons">
+                                    <button type="button" onclick="selectMoodScore(1)" data-score="1" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                        <span class="text-2xl">🌧️</span>
+                                        <span class="text-[11px] font-semibold text-ink-700">Très lourd</span>
+                                    </button>
+                                    <button type="button" onclick="selectMoodScore(2)" data-score="2" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                        <span class="text-2xl">🌥️</span>
+                                        <span class="text-[11px] font-semibold text-ink-700">Fragile</span>
+                                    </button>
+                                    <button type="button" onclick="selectMoodScore(3)" data-score="3" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-honey-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                        <span class="text-2xl">🍂</span>
+                                        <span class="text-[11px] font-semibold text-ink-700">En chemin</span>
+                                    </button>
+                                    <button type="button" onclick="selectMoodScore(4)" data-score="4" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-honey-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                        <span class="text-2xl">🌤️</span>
+                                        <span class="text-[11px] font-semibold text-ink-700">Apaisée</span>
+                                    </button>
+                                    <button type="button" onclick="selectMoodScore(5)" data-score="5" class="mood-score-btn p-3 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-honey-600 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                                        <span class="text-2xl">☀️</span>
+                                        <span class="text-[11px] font-semibold text-ink-700">Lumineuse</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Question 2 du Check-in : Émotion dominante -->
+                            <div class="space-y-3">
+                                <label class="block font-serif text-lg font-semibold text-ink-900">
+                                    2. Quelle émotion domine tes pensées en ce moment ?
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="emotion-state-buttons">
+                                    <button type="button" onclick="selectEmotionState('manque')" data-state="manque" class="emotion-btn text-left p-3.5 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all flex items-center gap-3 cursor-pointer">
+                                        <span class="text-xl">💭</span>
+                                        <div>
+                                            <div class="font-semibold text-sm text-ink-900">Manque intense &amp; nostalgie</div>
+                                            <div class="text-xs text-ink-500">Il me manque, je repense aux bons moments</div>
+                                        </div>
+                                    </button>
+
+                                    <button type="button" onclick="selectEmotionState('colere')" data-state="colere" class="emotion-btn text-left p-3.5 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all flex items-center gap-3 cursor-pointer">
+                                        <span class="text-xl">🔥</span>
+                                        <div>
+                                            <div class="font-semibold text-sm text-ink-900">Colère &amp; incompréhension</div>
+                                            <div class="text-xs text-ink-500">Sentiment d'injustice, de trahison ou de rancœur</div>
+                                        </div>
+                                    </button>
+
+                                    <button type="button" onclick="selectEmotionState('tristesse')" data-state="tristesse" class="emotion-btn text-left p-3.5 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all flex items-center gap-3 cursor-pointer">
+                                        <span class="text-xl">💧</span>
+                                        <div>
+                                            <div class="font-semibold text-sm text-ink-900">Tristesse &amp; sensation de vide</div>
+                                            <div class="text-xs text-ink-500">Chagrin profond, peur de la solitude</div>
+                                        </div>
+                                    </button>
+
+                                    <button type="button" onclick="selectEmotionState('calme')" data-state="calme" class="emotion-btn text-left p-3.5 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all flex items-center gap-3 cursor-pointer">
+                                        <span class="text-xl">🕊️</span>
+                                        <div>
+                                            <div class="font-semibold text-sm text-ink-900">Acceptation &amp; calme</div>
+                                            <div class="text-xs text-ink-500">Je commence à lâcher prise et respirer</div>
+                                        </div>
+                                    </button>
+
+                                    <button type="button" onclick="selectEmotionState('renouveau')" data-state="renouveau" class="emotion-btn sm:col-span-2 text-left p-3.5 rounded-2xl border border-parchment-300 bg-parchment-50 hover:border-bordeaux-600 transition-all flex items-center gap-3 cursor-pointer">
+                                        <span class="text-xl">✨</span>
+                                        <div>
+                                            <div class="font-semibold text-sm text-ink-900">Envie de renouveau &amp; liberté</div>
+                                            <div class="text-xs text-ink-500">Prête à me recentrer sur moi et mes projets</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Bouton ouvrir la page lignée -->
+                            <div class="pt-2">
+                                <button onclick="openTodayJournalPage(true)" class="w-full py-4 px-6 rounded-2xl bg-bordeaux-700 hover:bg-bordeaux-800 text-gold-200 font-serif font-semibold text-lg shadow-md border border-gold-400/30 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                                    <span>✒️</span>
+                                    <span>Écrire sur ma page personnalisée</span>
+                                    <span>→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ÉTAPE B : LA FEUILLE LIGNÉE DU JOUR -->
+                        <div id="writing-page-panel" class="hidden space-y-8">
+                            
+                            <!-- En-tête de la feuille -->
+                            <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-parchment-300 pb-5">
+                                <div>
+                                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-bordeaux-700 mb-1">
+                                        <span id="page-chapter-label">Chapitre 1</span>
+                                        <span>•</span>
+                                        <span>Page n°<span id="page-number-label">1</span></span>
+                                    </div>
+                                    <h2 id="page-date-heading" class="font-hand text-3xl sm:text-4xl text-ink-900 font-bold">
+                                        Lundi 14 Décembre
+                                    </h2>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <span id="page-mood-pill" class="px-3.5 py-1.5 rounded-full bg-honey-100 border border-gold-400/40 text-xs font-semibold text-ink-700">
+                                        💭 Manque intense
+                                    </span>
+                                    <button onclick="backToCheckin()" class="text-xs font-semibold text-ink-500 hover:text-bordeaux-700 underline px-2 py-1 cursor-pointer">
+                                        Changer mon humeur
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Note douce personnalisée -->
+                            <div class="bg-honey-100/65 rounded-2xl p-5 sm:p-6 border-l-4 border-bordeaux-600 space-y-1.5">
+                                <p class="font-hand text-2xl text-bordeaux-700 font-semibold">Un mot doux avant d'écrire...</p>
+                                <p id="personalized-intro-text" class="font-serif italic text-ink-900 text-sm sm:text-base leading-relaxed"></p>
+                            </div>
+
+                            <!-- Tampon / Autocollant émotionnel cosy à coller sur la page -->
+                            <div class="bg-parchment-50 rounded-2xl p-4 border border-parchment-300 flex flex-wrap items-center justify-between gap-3">
+                                <span class="text-xs font-serif font-semibold text-ink-700">Choisis un petit tampon cosy pour cette page :</span>
+                                <div class="flex flex-wrap items-center gap-2" id="sticker-selector">
+                                    <button type="button" onclick="selectPageSticker('🍵')" data-sticker="🍵" class="sticker-btn px-2.5 py-1.5 rounded-xl border border-parchment-300 bg-parchment-100 hover:scale-105 transition-all text-base cursor-pointer" title="Douceur chaude">🍵</button>
+                                    <button type="button" onclick="selectPageSticker('🩹')" data-sticker="🩹" class="sticker-btn px-2.5 py-1.5 rounded-xl border border-parchment-300 bg-parchment-100 hover:scale-105 transition-all text-base cursor-pointer" title="Cœur en guérison">🩹</button>
+                                    <button type="button" onclick="selectPageSticker('🕯️')" data-sticker="🕯️" class="sticker-btn px-2.5 py-1.5 rounded-xl border border-parchment-300 bg-parchment-100 hover:scale-105 transition-all text-base cursor-pointer" title="Lumière intérieure">🕯️</button>
+                                    <button type="button" onclick="selectPageSticker('🥀')" data-sticker="🥀" class="sticker-btn px-2.5 py-1.5 rounded-xl border border-parchment-300 bg-parchment-100 hover:scale-105 transition-all text-base cursor-pointer" title="Page qui se tourne">🥀</button>
+                                    <button type="button" onclick="selectPageSticker('🌿')" data-sticker="🌿" class="sticker-btn px-2.5 py-1.5 rounded-xl border border-parchment-300 bg-parchment-100 hover:scale-105 transition-all text-base cursor-pointer" title="Renouveau">🌿</button>
+                                    <button type="button" onclick="selectPageSticker('✨')" data-sticker="✨" class="sticker-btn px-2.5 py-1.5 rounded-xl border border-parchment-300 bg-parchment-100 hover:scale-105 transition-all text-base cursor-pointer" title="Fierté">✨</button>
+                                </div>
+                            </div>
+
+                            <!-- Les 3 Questions Évolutives Lignée -->
+                            <div id="dynamic-questions-container" class="space-y-9 journal-margin-line pl-4 sm:pl-7"></div>
+
+                            <!-- Espace libre : Ce que je ne lui dirai jamais -->
+                            <div class="journal-margin-line pl-4 sm:pl-7 pt-2 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label for="free-thoughts-input" class="font-hand text-2xl sm:text-3xl text-terracotta-600 font-semibold">
+                                        Pensées en vrac / Ce que je ne lui dirai jamais...
+                                    </label>
+                                    <span class="text-xs text-ink-500 italic">Sauvegarde auto</span>
+                                </div>
+                                <textarea 
+                                    id="free-thoughts-input" 
+                                    rows="4" 
+                                    oninput="handleDraftTyping()"
+                                    placeholder="Dépose ici tout ce qui déborde sans filtre : une phrase, un souvenir, un adieu, un soupir..."
+                                    class="w-full lined-textarea text-ink-900 font-serif text-base placeholder-ink-500/50 outline-none resize-y"
+                                ></textarea>
+                            </div>
+
+                            <!-- Pied de page : Compteur & Bouton Sceller -->
+                            <div class="pt-6 border-t border-parchment-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div class="flex items-center gap-2 text-xs sm:text-sm text-ink-500">
+                                    <span>✒️</span>
+                                    <span id="word-count-display">0 mot déposé sur le papier</span>
+                                </div>
+
+                                <button onclick="sealJournalPage()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-bordeaux-700 hover:bg-bordeaux-800 text-gold-200 font-serif font-semibold text-base sm:text-lg shadow-md border border-gold-400/35 transition-all flex items-center justify-center gap-2.5 cursor-pointer active:scale-98">
+                                    <span>🕯️</span>
+                                    <span>Terminer &amp; archiver cette page</span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- =========================================================
+                         ONGLET 2 : MES PAGES ÉCRITES (ARCHIVES RELIÉES)
+                         ========================================================= -->
+                    <section id="view-history" class="hidden page-turn p-5 sm:p-10 lg:p-11 space-y-8">
+                        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-parchment-300 pb-5">
+                            <div>
+                                <p class="font-hand text-2xl text-honey-600">Mes souvenirs déposés</p>
+                                <h2 class="font-display text-3xl font-bold text-ink-900">Mes Pages Écrites</h2>
+                            </div>
+                            <button onclick="copyAllEntries()" id="btn-export-journal" class="hidden px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-ink-900 text-xs font-semibold transition-colors cursor-pointer">
+                                📋 Copier tout mon carnet
+                            </button>
+                        </div>
+
+                        <div id="history-list-container" class="space-y-6"></div>
+                    </section>
+
+                    <!-- =========================================================
+                         ONGLET 3 : MON ÉVOLUTION (COURBE D'HUMEUR & MOTS-CLÉS)
+                         ========================================================= -->
+                    <section id="view-evolution" class="hidden page-turn p-5 sm:p-10 lg:p-11 space-y-8">
+                        <div class="border-b border-parchment-300 pb-5">
+                            <p class="font-hand text-2xl text-plum-600">Regarde le chemin parcouru</p>
+                            <h2 class="font-display text-3xl font-bold text-ink-900">Mon Évolution &amp; Ma Guérison</h2>
+                        </div>
+
+                        <!-- Les 4 Chapitres de Guérison -->
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-lg font-semibold text-ink-900">Les 4 Chapitres de ta reconstruction</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="chapters-roadmap"></div>
+                        </div>
+
+                        <!-- Graphique de l'évolution de l'humeur -->
+                        <div class="bg-parchment-50 rounded-2xl p-5 sm:p-6 border border-parchment-300 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-serif text-lg font-semibold text-ink-900">Météo de ton cœur au fil des pages</h3>
+                                <span id="avg-mood-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-honey-100 text-honey-600">
+                                    Moyenne : —
+                                </span>
+                            </div>
+                            <div id="mood-chart-container" class="min-h-[175px] flex items-end gap-3 pt-6 pb-2 px-2 overflow-x-auto"></div>
+                        </div>
+
+                        <!-- Transformation des mots-clés -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="bg-terracotta-100/50 rounded-2xl p-5 border border-terracotta-500/20 space-y-3">
+                                <h4 class="font-serif font-semibold text-base text-terracotta-600 flex items-center gap-2">
+                                    <span>🥀</span> Ce que tu as déposé (douleurs exprimées)
+                                </h4>
+                                <div id="pain-keywords-cloud" class="flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <div class="bg-pine-100/65 rounded-2xl p-5 border border-pine-600/25 space-y-3">
+                                <h4 class="font-serif font-semibold text-base text-pine-700 flex items-center gap-2">
+                                    <span>🌿</span> Ce qui grandit en toi (forces &amp; paix)
+                                </h4>
+                                <div id="peace-keywords-cloud" class="flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- =========================================================
+                         ONGLET 4 : PAGE SOS (ENVIE DE LUI ÉCRIRE)
+                         ========================================================= -->
+                    <section id="view-sos" class="hidden page-turn p-5 sm:p-10 lg:p-11 space-y-7">
+                        <div class="border-b border-dashed border-terracotta-500/45 pb-5">
+                            <span class="inline-block px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-bold uppercase tracking-wider mb-2">
+                                Page pliée d'urgence • Silence Radio
+                            </span>
+                            <h2 class="font-display text-3xl font-bold text-ink-900">
+                                Tu as envie de lui écrire maintenant ?
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                            <!-- Colonne gauche : Respiration + Rappel de ses propres mots -->
+                            <div class="lg:col-span-5 space-y-5">
+                                <div class="bg-parchment-50 rounded-2xl p-5 border border-parchment-300 text-center space-y-3">
+                                    <p class="font-serif font-semibold text-base text-ink-900">1. Calme la vague (20 secondes)</p>
+                                    <div class="w-24 h-24 mx-auto rounded-full bg-terracotta-100 flex items-center justify-center" id="sos-circle">
+                                        <span id="sos-timer-text" class="font-serif text-2xl font-bold text-ink-900">20s</span>
+                                    </div>
+                                    <p id="sos-breath-hint" class="text-xs text-ink-700">L'impulsion d'écrire est un réflexe de manque, pas une solution.</p>
+                                    <button onclick="triggerSosBreathing()" id="sos-breath-btn" class="px-4 py-2 rounded-xl bg-bordeaux-700 hover:bg-bordeaux-800 text-gold-200 text-xs font-semibold transition-colors cursor-pointer">
+                                        Respirer 20 secondes
+                                    </button>
+                                </div>
+
+                                <!-- Rappel automatique de ses propres écrits -->
+                                <div class="bg-honey-100/75 rounded-2xl p-5 border border-gold-500/35 space-y-2">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-honey-600">Rappel de ta propre sagesse :</p>
+                                    <p id="sos-self-reminder" class="font-serif italic text-sm text-ink-900 leading-relaxed">
+                                        « Si tu lui écris aujourd'hui, tu lui redonnes le pouvoir de décider de ton humeur du jour. Garde ce pouvoir pour toi. »
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Colonne droite : Lettre non envoyée à brûler -->
+                            <div class="lg:col-span-7 bg-parchment-50 rounded-2xl p-5 sm:p-6 border border-parchment-300 space-y-4">
+                                <div>
+                                    <h3 class="font-serif text-xl font-semibold text-ink-900">
+                                        2. Écris-lui ici au lieu de prendre ton téléphone
+                                    </h3>
+                                    <p class="text-xs text-ink-500 mt-1">
+                                        Vide tout ce que tu as sur le cœur. Ce message ne partira jamais : une fois écrit, tu pourras le réduire en cendres.
+                                    </p>
+                                </div>
+
+                                <textarea 
+                                    id="sos-unsent-letter" 
+                                    rows="7" 
+                                    placeholder="Écris ici le message que tu brûles d'envie de lui envoyer..."
+                                    class="w-full lined-textarea font-serif text-base text-ink-900 placeholder-ink-500/50 outline-none resize-y"
+                                ></textarea>
+
+                                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                                    <button onclick="burnUnsentLetter()" class="px-5 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                                        <span>🔥</span>
+                                        <span>Brûler symboliquement ce message</span>
+                                    </button>
+                                    <button onclick="switchTab('today')" class="text-xs font-semibold text-bordeaux-700 hover:underline cursor-pointer">
+                                        Revenir à ma page du jour →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+
+            <!-- =========================================================================
+                 ONGLETS LATÉRAUX FAÇON AGENDA / CARNET SECRET (À DROITE DU CARNET)
+                 ========================================================================= -->
+            <nav aria-label="Onglets latéraux du carnet" class="flex md:flex-col justify-center md:justify-start gap-1.5 md:gap-2.5 pt-2 md:pt-12 md:-ml-1 z-20 px-2 md:px-0">
+                
+                <!-- Onglet 1 : Page du jour (Bordeaux) -->
+                <button onclick="switchTab('today')" id="tab-today" class="side-tab group px-3.5 py-2.5 md:px-3.5 md:py-5 rounded-b-2xl md:rounded-bl-none md:rounded-r-2xl font-serif font-semibold text-xs sm:text-sm transition-all flex md:flex-col items-center justify-center gap-1.5 shadow-md bg-parchment-100 text-bordeaux-800 border-b md:border-b-0 md:border-r-4 border-bordeaux-700 cursor-pointer">
+                    <span class="text-base">✍️</span>
+                    <span class="md:[writing-mode:vertical-rl] md:rotate-180 tracking-wide whitespace-nowrap">Page du jour</span>
+                </button>
+
+                <!-- Onglet 2 : Mes pages (Miel doré) -->
+                <button onclick="switchTab('history')" id="tab-history" class="side-tab group px-3.5 py-2.5 md:px-3.5 md:py-5 rounded-b-2xl md:rounded-bl-none md:rounded-r-2xl font-serif font-semibold text-xs sm:text-sm transition-all flex md:flex-col items-center justify-center gap-1.5 shadow-md bg-honey-600 text-parchment-50 hover:bg-honey-500 cursor-pointer">
+                    <span class="text-base">📖</span>
+                    <span class="md:[writing-mode:vertical-rl] md:rotate-180 tracking-wide whitespace-nowrap">Mes pages (<span id="tab-count-pages">0</span>)</span>
+                </button>
+
+                <!-- Onglet 3 : Mon évolution (Prune / Rose ancien) -->
+                <button onclick="switchTab('evolution')" id="tab-evolution" class="side-tab group px-3.5 py-2.5 md:px-3.5 md:py-5 rounded-b-2xl md:rounded-bl-none md:rounded-r-2xl font-serif font-semibold text-xs sm:text-sm transition-all flex md:flex-col items-center justify-center gap-1.5 shadow-md bg-plum-600 text-parchment-50 hover:bg-plum-500 cursor-pointer">
+                    <span class="text-base">🌱</span>
+                    <span class="md:[writing-mode:vertical-rl] md:rotate-180 tracking-wide whitespace-nowrap">Évolution</span>
+                </button>
+
+                <!-- Onglet 4 : Page SOS (Terracotta chaud) -->
+                <button onclick="switchTab('sos')" id="tab-sos" class="side-tab group px-3.5 py-2.5 md:px-3.5 md:py-5 rounded-b-2xl md:rounded-bl-none md:rounded-r-2xl font-serif font-semibold text-xs sm:text-sm transition-all flex md:flex-col items-center justify-center gap-1.5 shadow-md bg-terracotta-600 text-parchment-50 hover:bg-terracotta-500 md:mt-4 cursor-pointer">
+                    <span class="text-base">🆘</span>
+                    <span class="md:[writing-mode:vertical-rl] md:rotate-180 tracking-wide whitespace-nowrap">Page SOS</span>
+                </button>
+
+            </nav>
+        </div>
+
+        <!-- PIED DE CARNET : CONFIDENTIALITÉ + RÉINITIALISATION DISCRÈTE -->
+        <footer class="mt-4 px-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gold-200/75">
+            <p>🔒 100 % secret et privé : tes pages restent enregistrées uniquement sur ton appareil.</p>
+            <span id="footer-reset-zone">
+                <button onclick="askResetJournal()" class="text-gold-300/80 hover:text-gold-200 underline cursor-pointer">
+                    Effacer le carnet
+                </button>
+            </span>
+        </footer>
+    </div>
+
+    <!-- =========================================================================
+         MOTEUR LOGIQUE DU JOURNAL INTIME ÉVOLUTIF
+         ========================================================================= -->
+    <script>
+        const STORAGE_KEY = 'mon_carnet_guerison_bordeaux_v3';
+
+        // Ambiances cosy d'hiver
+        const COZY_AMBIANCES = {
+            tea: "🍵 Installe-toi confortablement sous ton plaid avec une boisson chaude. Ce moment n'appartient qu'à toi.",
+            candle: "🕯️ Imagine la flamme douce d'une bougie qui éclaire cette page. Dépose ici tout ce qui pèse sur ton cœur.",
+            rain: "🌧️ Écoute le calme autour de toi. Comme la pluie lave les vitres, tes mots apaisent doucement tes pensées."
+        };
+
+        // Les 4 Chapitres de Guérison
+        const CHAPTERS = [
+            {
+                id: 1,
+                name: "Chapitre 1 : Le Sevrage & La Réalité",
+                short: "Le Sevrage",
+                desc: "Sortir du brouillard nostalgique et voir la relation avec lucidité."
+            },
+            {
+                id: 2,
+                name: "Chapitre 2 : Compréhension & Pardon à soi",
+                short: "Compréhension",
+                desc: "Accueillir les émotions sans se blâmer et clore le dialogue intérieur."
+            },
+            {
+                id: 3,
+                name: "Chapitre 3 : La Reconstruction de soi",
+                short: "Reconstruction",
+                desc: "Retrouver sa valeur, ses limites et l'énergie mise en pause."
+            },
+            {
+                id: 4,
+                name: "Chapitre 4 : La Liberté & L'Avenir",
+                short: "Liberté",
+                desc: "Tourner définitivement la page et ouvrir un chapitre apaisé."
+            }
+        ];
+
+        const EMOTION_META = {
+            manque: { label: "Manque intense & nostalgie", icon: "💭" },
+            colere: { label: "Colère & incompréhension", icon: "🔥" },
+            tristesse: { label: "Tristesse & sensation de vide", icon: "💧" },
+            calme: { label: "Acceptation & calme", icon: "🕊️" },
+            renouveau: { label: "Envie de renouveau & liberté", icon: "✨" }
+        };
+
+        // Questions psychologiques évolutives selon le Chapitre et l'Émotion
+        const ADAPTIVE_QUESTIONS = {
+            1: {
+                intro: "Au début du chemin, ton esprit cherche naturellement à idéaliser le passé pour calmer la douleur du manque. Aujourd'hui, déposons les faits réels sur le papier, avec douceur mais sans filtre.",
+                manque: [
+                    "Quels sont les moments précis où tu t'es sentie seule, incomprise ou peu considérée alors que vous étiez encore ensemble ?",
+                    "Si tu devais résumer cette relation non pas par ses meilleurs souvenirs, mais par ce qu'elle te faisait ressentir au quotidien, que dirais-tu ?",
+                    "Quelle différence y a-t-il entre l'homme qu'il était vraiment et celui que tu espérais qu'il devienne ?"
+                ],
+                colere: [
+                    "Quelles limites personnelles ont été franchies ou ignorées dans cette histoire ?",
+                    "Qu'est-ce qui te met le plus en colère aujourd'hui : ses actes, ses silences, ou le temps et l'énergie que tu as investis ?",
+                    "Comment peux-tu exprimer cette colère sur cette page pour qu'elle cesse de te brûler de l'intérieur ?"
+                ],
+                tristesse: [
+                    "De quoi pleures-tu réellement aujourd'hui : de son absence précise, ou de la fin d'un projet de vie que tu avais imaginé ?",
+                    "De quelle douceur ou de quel réconfort ton cœur a-t-il besoin dans les prochaines heures ?",
+                    "Si une amie très chère avait exactement ton chagrin ce soir, quels mots tendres lui dirais-tu ?"
+                ],
+                calme: [
+                    "Qu'est-ce qui te permet aujourd'hui de regarder cette rupture avec un peu plus de recul et de sérénité ?",
+                    "Quels signes montrent déjà que cette séparation était nécessaire pour ton équilibre ?",
+                    "Comment peux-tu protéger ce calme intérieur face aux éventuels retours de nostalgie ?"
+                ],
+                renouveau: [
+                    "Quelle part de liberté as-tu déjà retrouvée depuis que tu n'as plus à porter le poids de cette relation ?",
+                    "Quelle petite habitude ou envie personnelle as-tu hâte de remettre au centre de tes journées ?",
+                    "Quel engagement bienveillant prends-tu envers toi-même cette semaine ?"
+                ]
+            },
+            2: {
+                intro: "Tu avances dans ton carnet. Maintenant que le brouillard se dissipe peu à peu, il est temps d'apaiser ce qui n'a pas été dit et de te libérer de toute culpabilité inutile.",
+                manque: [
+                    "Lorsque l'envie de le contacter apparaît, quel vide émotionnel précis cherches-tu à combler à cet instant ?",
+                    "Qu'est-ce que tu sais aujourd'hui avec certitude qui t'empêche de retourner en arrière ?",
+                    "Comment peux-tu t'offrir toi-même la sécurité affective que tu attendais de lui ?"
+                ],
+                colere: [
+                    "De quoi as-tu besoin de te pardonner à toi-même dans cette histoire (avoir trop donné, avoir fermé les yeux, avoir espéré) ?",
+                    "Si tu n'avais plus besoin qu'il reconnaisse ses torts pour avancer, à quoi ressemblerait ton soulagement ?",
+                    "Quelle leçon précieuse cette colère t'enseigne-t-elle sur ce que tu ne toléreras plus jamais ?"
+                ],
+                tristesse: [
+                    "Qu'aurais-tu aimé entendre de sa part pour clore ce chapitre en paix, et comment peux-tu te l'offrir à toi-même aujourd'hui ?",
+                    "Quelle peur liée à la solitude ou à l'avenir se cache derrière ta tristesse actuelle ?",
+                    "Quelles sont les preuves que tu es capable de traverser cette épreuve et d'en sortir plus solide ?"
+                ],
+                calme: [
+                    "Qu'as-tu compris sur ton propre fonctionnement amoureux grâce à cette expérience ?",
+                    "Quel poids émotionnel sens-tu désormais prêt à être déposé définitivement ?",
+                    "De quelle manière ta vision de cette rupture a-t-elle mûri depuis ta première page ?"
+                ],
+                renouveau: [
+                    "Quelle croyance limitante sur l'amour ou sur toi-même es-tu prête à abandonner aujourd'hui ?",
+                    "Quelles qualités humaines précieuses as-tu démontrées dans cette relation et que tu gardes pour toi ?",
+                    "Quel nouveau regard portes-tu sur la femme que tu es en train de devenir ?"
+                ]
+            },
+            3: {
+                intro: "Ce chapitre est le tien. L'attention se détourne peu à peu de lui pour revenir pleinement vers toi, ton identité, tes envies et ton respect personnel.",
+                manque: [
+                    "Quelle facette de ta personnalité avais-tu mise en veilleuse pendant cette relation et qui demande à revivre ?",
+                    "Lorsque tu repenses à lui aujourd'hui, est-ce par habitude mentale ou par réel désir d'être avec lui ?",
+                    "Quelles activités ou personnes te reconnectent immédiatement à ta propre joie de vivre ?"
+                ],
+                colere: [
+                    "Comment transformer cette énergie de révolte en un moteur concret pour tes propres projets ?",
+                    "Quelles sont désormais tes 3 règles d'or non négociables dans tes relations futures ?",
+                    "En quoi poser tes limites aujourd'hui est-il le plus grand acte d'amour envers toi-même ?"
+                ],
+                tristesse: [
+                    "Quel petit geste de tendresse peux-tu poser envers ton corps et ton esprit aujourd'hui ?",
+                    "Quelles ressources intérieures as-tu déjà mobilisées dans ta vie pour surmonter d'autres moments difficiles ?",
+                    "Qu'est-ce qui, même tout petit, t'a apporté un peu de lumière ces derniers jours ?"
+                ],
+                calme: [
+                    "Qu'est-ce qui te rend fière de toi dans la façon dont tu traverses cette étape ?",
+                    "Comment ton quotidien s'est-il apaisé depuis que tu n'es plus dans l'attente ou l'incertitude ?",
+                    "Quelle place souhaites-tu donner à tes passions et à tes amitiés dans les semaines à venir ?"
+                ],
+                renouveau: [
+                    "Si tu devais redéfinir qui tu es en dehors de toute relation amoureuse, quels mots choisirais-tu ?",
+                    "Quel rêve ou projet personnel mis de côté mérite ton énergie dès cette semaine ?",
+                    "Comment célébrer le fait que tu redeviens la priorité numéro un de ta vie ?"
+                ]
+            },
+            4: {
+                intro: "Tu as parcouru un chemin remarquable dans ces pages. Ce chapitre célèbre ta liberté retrouvée et l'ouverture sereine vers ton avenir.",
+                manque: [
+                    "Avec le recul de toutes ces pages écrites, comment accueilles-tu ces derniers échos du passé sans te laisser submerger ?",
+                    "Qu'est-ce qui te prouve aujourd'hui que tu n'as plus besoin de lui pour te sentir complète ?",
+                    "Quel message d'encouragement la femme d'aujourd'hui enverrait-elle à celle qui a ouvert ce carnet au jour 1 ?"
+                ],
+                colere: [
+                    "Es-tu prête à laisser cette histoire appartenir uniquement au passé afin qu'elle n'occupe plus ton présent ?",
+                    "Comment la clarté que tu as acquise protège-t-elle désormais ton cœur et ta sérénité ?",
+                    "Quelle paix intérieure gagnes-tu en fermant définitivement la porte aux explications ?"
+                ],
+                tristesse: [
+                    "Même s'il reste un peu de mélancolie, en quoi cette cicatrice est-elle devenue le signe de ta guérison ?",
+                    "Quelles belles choses dans ta vie actuelle méritent toute ta gratitude aujourd'hui ?",
+                    "Comment te sens-tu à l'idée d'avancer légère, sans ce fardeau ?"
+                ],
+                calme: [
+                    "À quoi ressemble une journée idéale dans 6 mois, totalement libérée de cette histoire ?",
+                    "Quelles nouvelles envies ou rencontres souhaites-tu attirer dans ta vie désormais ?",
+                    "Quel mot symbolise le mieux le nouveau chapitre qui s'ouvre devant toi ?"
+                ],
+                renouveau: [
+                    "Quelle femme libre, lucide et apaisée s'apprête à refermer ce carnet pour vivre pleinement ?",
+                    "Quels sont tes 3 grands élans de vie pour les mois à venir ?",
+                    "Écris ta propre déclaration de liberté et de renouveau :"
+                ]
+            }
+        };
+
+        const KEYWORD_THEMES = [
+            { regex: /solitude|seule|vide|abandon/i, painLabel: "Peur de la solitude", followUp: "la peur de te retrouver seule face au vide" },
+            { regex: /manque|nostalgie|souvenir|penser à lui/i, painLabel: "Manque & nostalgie", followUp: "le manque et le poids des souvenirs" },
+            { regex: /colère|injuste|trahi|mensonge|déçue|rancœur/i, painLabel: "Colère & déception", followUp: "un sentiment d'injustice et de déception" },
+            { regex: /culpabilité|faute|erreur|trop donné/i, painLabel: "Culpabilité", followUp: "le sentiment d'avoir trop donné ou de t'en vouloir" },
+            { regex: /silence|message|écrire|réponse|ignorée/i, painLabel: "Attente de réponses", followUp: "l'attente d'un signe ou d'une explication de sa part" },
+            { regex: /triste|pleurer|mal|douleur|chagrin/i, painLabel: "Chagrin profond", followUp: "une grande tristesse à apaiser" }
+        ];
+
+        const PEACE_KEYWORDS = [
+            { regex: /paix|calme|sérénité|apaisée|respirer/i, label: "Apaisement" },
+            { regex: /liberté|libre|légère|soulagée/i, label: "Liberté" },
+            { regex: /force|fière|capable|avancer|courage/i, label: "Force intérieure" },
+            { regex: /moi|respect|limites|valeur|priorité/i, label: "Estime de soi" },
+            { regex: /avenir|projet|envie|nouveau|demain/i, label: "Élan vers l'avenir" },
+            { regex: /compris|lucidité|réalité|page tournée/i, label: "Lucidité" }
+        ];
+
+        // État global sauvegardé
+        let journalData = {
+            ownerName: '',
+            cozyMood: 'tea',
+            entries: [],
+            draftCheckin: {
+                moodScore: 2,
+                emotionState: 'manque'
+            },
+            draftPage: {
+                isWriting: false,
+                emotionState: 'manque',
+                sticker: '🕯️',
+                answers: {},
+                freeThoughts: ''
+            }
+        };
+
+        let activeQuestionsToday = [];
+        let selectedStickerToday = '🕯️';
+        let sosInterval = null;
+        let autosaveTimer = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadJournalData();
+            refreshCoverAndOwner();
+            setCozyMood(journalData.cozyMood || 'tea', false);
+            refreshCheckinCover();
+            updateTabCounts();
+
+            // Si un brouillon était en cours d'écriture avant fermeture, le restaurer automatiquement
+            if (journalData.draftPage && journalData.draftPage.isWriting) {
+                openTodayJournalPage(false);
+            }
+        });
+
+        // Sauvegarde de sécurité supplémentaire juste avant la fermeture de l'onglet
+        window.addEventListener('beforeunload', () => {
+            saveJournalData();
+        });
+
+        function loadJournalData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed) {
+                        journalData.ownerName = parsed.ownerName || '';
+                        journalData.cozyMood = parsed.cozyMood || 'tea';
+                        journalData.entries = Array.isArray(parsed.entries) ? parsed.entries : [];
+                        if (parsed.draftCheckin) journalData.draftCheckin = parsed.draftCheckin;
+                        if (parsed.draftPage) {
+                            journalData.draftPage = {
+                                isWriting: Boolean(parsed.draftPage.isWriting),
+                                emotionState: parsed.draftPage.emotionState || 'manque',
+                                sticker: parsed.draftPage.sticker || '🕯️',
+                                answers: parsed.draftPage.answers || {},
+                                freeThoughts: parsed.draftPage.freeThoughts || ''
+                            };
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn("Erreur lecture stockage :", e);
+            }
+        }
+
+        function saveJournalData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(journalData));
+                updateTabCounts();
+                refreshCoverAndOwner();
+                flashAutosaveStatus(true);
+            } catch (e) {
+                console.warn("Stockage local limité par le navigateur :", e);
+                flashAutosaveStatus(false);
+            }
+        }
+
+        function flashAutosaveStatus(success) {
+            const el = document.getElementById('autosave-indicator');
+            if (!el) return;
+            if (success) {
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Enregistré</span>`;
+            } else {
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Mémoire privée (utilisez 💾)</span>`;
+            }
+        }
+
+        /**
+         * Gestion de la couverture bordeaux & étiquette papier vergé
+         */
+        function refreshCoverAndOwner() {
+            const name = journalData.ownerName.trim() || 'Moi-même';
+            document.getElementById('cover-owner-display').textContent = name;
+            document.getElementById('header-owner-tag').textContent = `Carnet de ${name}`;
+
+            const count = journalData.entries.length;
+            const summaryEl = document.getElementById('cover-progress-summary');
+            if (count === 0) {
+                const hasDraft = journalData.draftPage && journalData.draftPage.isWriting;
+                summaryEl.textContent = hasDraft
+                    ? "Une page en cours d'écriture t'attend à l'intérieur..."
+                    : "Carnet vierge • Prêt pour ta première page";
+            } else {
+                const chap = CHAPTERS[computeCurrentChapter() - 1];
+                summaryEl.textContent = `${count} page${count > 1 ? 's' : ''} écrite${count > 1 ? 's' : ''} • ${chap.short}`;
+            }
+        }
+
+        function toggleOwnerEdit(event) {
+            if (event) event.stopPropagation();
+            const box = document.getElementById('owner-edit-box');
+            const input = document.getElementById('owner-name-input');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                input.value = journalData.ownerName || '';
+                input.focus();
+            }
+        }
+
+        function saveOwnerName(event) {
+            if (event) event.stopPropagation();
+            const input = document.getElementById('owner-name-input');
+            journalData.ownerName = input.value.trim();
+            saveJournalData();
+            document.getElementById('owner-edit-box').classList.add('hidden');
+            showToast("✒️ Prénom inscrit sur l'étiquette du carnet.");
+        }
+
+        function handleCoverClick(event) {
+            // Ne pas ouvrir si l'utilisateur édite l'étiquette
+            if (event.target.closest('#owner-edit-box')) return;
+            openBook(event);
+        }
+
+        function openBook(event) {
+            if (event) event.stopPropagation();
+            const wrapper = document.getElementById('book-3d-wrapper');
+            wrapper.classList.add('is-opening');
+
+            setTimeout(() => {
+                document.getElementById('closed-book-view').classList.add('hidden');
+                wrapper.classList.remove('is-opening');
+                document.getElementById('open-book-view').classList.remove('hidden');
+                refreshCheckinCover();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 520);
+        }
+
+        function closeBook() {
+            saveJournalData();
+            document.getElementById('open-book-view').classList.add('hidden');
+            document.getElementById('closed-book-view').classList.remove('hidden');
+            refreshCoverAndOwner();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setCozyMood(moodKey, persist = true) {
+            journalData.cozyMood = moodKey;
+            if (persist) saveJournalData();
+
+            document.getElementById('cozy-banner-text').textContent = COZY_AMBIANCES[moodKey] || COZY_AMBIANCES.tea;
+
+            document.querySelectorAll('.cozy-pill').forEach(btn => {
+                btn.classList.remove('bg-gold-500/25', 'text-gold-200', 'font-semibold');
+                btn.classList.add('text-gold-200/80');
+            });
+            const activeBtn = document.getElementById(`cozy-btn-${moodKey}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-gold-500/25', 'text-gold-200', 'font-semibold');
+                activeBtn.classList.remove('text-gold-200/80');
+            }
+        }
+
+        /**
+         * Calcul automatique du Chapitre (1 à 4)
+         */
+        function computeCurrentChapter() {
+            const count = journalData.entries.length;
+            if (count === 0) return 1;
+
+            const recentEntries = journalData.entries.slice(-3);
+            const avgRecentMood = recentEntries.reduce((sum, item) => sum + item.moodScore, 0) / recentEntries.length;
+
+            if (count >= 6 && avgRecentMood >= 3.5) return 4;
+            if (count >= 4 || (count >= 3 && avgRecentMood >= 3.5)) return 3;
+            if (count >= 2 || avgRecentMood >= 3.0) return 2;
+            return 1;
+        }
+
+        function analyzePastEntriesForMemory() {
+            if (journalData.entries.length === 0) {
+                return {
+                    coverEcho: "Bienvenue dans ton cocon intime. Ici, personne ne te juge. Chaque ligne écrite t'aide à déposer le poids du passé pour te retrouver.",
+                    detectedTheme: null
+                };
+            }
+
+            const lastEntry = journalData.entries[journalData.entries.length - 1];
+            const lastText = [
+                ...lastEntry.answers.map(x => x.a),
+                lastEntry.freeThoughts || ""
+            ].join(" ");
+
+            let detected = null;
+            for (const theme of KEYWORD_THEMES) {
+                if (theme.regex.test(lastText)) {
+                    detected = theme;
+                    break;
+                }
+            }
+
+            const lastEmotion = EMOTION_META[lastEntry.emotionState]?.label.toLowerCase() || "tes émotions";
+
+            if (detected) {
+                return {
+                    coverEcho: `Lors de ta dernière page (${lastEntry.dateDisplay}), tu traversais « ${lastEmotion} » et tu évoquais ${detected.followUp}. Aujourd'hui, poursuivons ton chemin pas à pas.`,
+                    detectedTheme: detected
+                };
+            }
+
+            return {
+                coverEcho: `Tu as déjà écrit ${journalData.entries.length} page(s) dans ton carnet. La dernière fois (${lastEntry.dateDisplay}), tu avais déposé tes pensées autour de « ${lastEmotion} ». Voyons comment ton cœur se sent aujourd'hui.`,
+                detectedTheme: null
+            };
+        }
+
+        function refreshCheckinCover() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('cover-date').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+
+            const chapterNum = computeCurrentChapter();
+            const chapterObj = CHAPTERS.find(c => c.id === chapterNum);
+            document.getElementById('cover-chapter-badge').textContent = chapterObj.name;
+            document.getElementById('cover-page-num').textContent = journalData.entries.length + 1;
+
+            const memory = analyzePastEntriesForMemory();
+            document.getElementById('memory-echo-text').textContent = memory.coverEcho;
+
+            selectMoodScore(journalData.draftCheckin.moodScore || 2, false);
+            selectEmotionState(journalData.draftCheckin.emotionState || 'manque', false);
+        }
+
+        function selectMoodScore(score, persist = true) {
+            journalData.draftCheckin.moodScore = score;
+            if (persist) saveJournalData();
+
+            document.querySelectorAll('.mood-score-btn').forEach(btn => {
+                const isSelected = Number(btn.dataset.score) === score;
+                if (isSelected) {
+                    btn.classList.add('border-bordeaux-700', 'bg-honey-100', 'ring-2', 'ring-bordeaux-700/20', 'scale-105');
+                    btn.classList.remove('border-parchment-300', 'bg-parchment-50');
+                } else {
+                    btn.classList.remove('border-bordeaux-700', 'bg-honey-100', 'ring-2', 'ring-bordeaux-700/20', 'scale-105');
+                    btn.classList.add('border-parchment-300', 'bg-parchment-50');
+                }
+            });
+        }
+
+        function selectEmotionState(stateKey, persist = true) {
+            journalData.draftCheckin.emotionState = stateKey;
+            if (persist) saveJournalData();
+
+            document.querySelectorAll('.emotion-btn').forEach(btn => {
+                const isSelected = btn.dataset.state === stateKey;
+                if (isSelected) {
+                    btn.classList.add('border-bordeaux-700', 'bg-honey-100/80', 'ring-2', 'ring-bordeaux-700/20');
+                    btn.classList.remove('border-parchment-300', 'bg-parchment-50');
+                } else {
+                    btn.classList.remove('border-bordeaux-700', 'bg-honey-100/80', 'ring-2', 'ring-bordeaux-700/20');
+                    btn.classList.add('border-parchment-300', 'bg-parchment-50');
+                }
+            });
+        }
+
+        function selectPageSticker(emoji, persist = true) {
+            selectedStickerToday = emoji;
+            if (!journalData.draftPage) journalData.draftPage = { isWriting: true, answers: {}, freeThoughts: '' };
+            journalData.draftPage.sticker = emoji;
+            if (persist) saveJournalData();
+
+            document.querySelectorAll('.sticker-btn').forEach(btn => {
+                if (btn.dataset.sticker === emoji) {
+                    btn.classList.add('ring-2', 'ring-bordeaux-600', 'bg-honey-100', 'scale-110');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-bordeaux-600', 'bg-honey-100', 'scale-110');
+                }
+            });
+        }
+
+        function openTodayJournalPage(persistDraftState = true) {
+            const chapterNum = computeCurrentChapter();
+            const chapterObj = CHAPTERS.find(c => c.id === chapterNum);
+            const emotionKey = journalData.draftCheckin.emotionState || 'manque';
+            const emotionMeta = EMOTION_META[emotionKey];
+            const memory = analyzePastEntriesForMemory();
+
+            // Si l'émotion a changé par rapport au brouillon précédent, on réinitialise les réponses du brouillon
+            if (journalData.draftPage.emotionState !== emotionKey) {
+                journalData.draftPage.answers = {};
+            }
+            journalData.draftPage.isWriting = true;
+            journalData.draftPage.emotionState = emotionKey;
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+            document.getElementById('page-date-heading').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+            document.getElementById('page-chapter-label').textContent = chapterObj.name;
+            document.getElementById('page-number-label').textContent = journalData.entries.length + 1;
+            document.getElementById('page-mood-pill').textContent = `${emotionMeta.icon} ${emotionMeta.label}`;
+
+            let introText = ADAPTIVE_QUESTIONS[chapterNum].intro;
+            if (memory.detectedTheme) {
+                introText = `La dernière fois, tu évoquais ${memory.detectedTheme.followUp}. Aujourd'hui, alors que tu ressens « ${emotionMeta.label.toLowerCase()} », explorons ensemble ces trois pistes pour t'aider à avancer :`;
+            }
+            document.getElementById('personalized-intro-text').textContent = introText;
+
+            selectPageSticker(journalData.draftPage.sticker || '🕯️', false);
+
+            activeQuestionsToday = ADAPTIVE_QUESTIONS[chapterNum][emotionKey] || ADAPTIVE_QUESTIONS[1].manque;
+            const savedDraftAnswers = journalData.draftPage.answers || {};
+
+            const container = document.getElementById('dynamic-questions-container');
+            container.innerHTML = activeQuestionsToday.map((qText, idx) => `
+                <div class="space-y-2">
+                    <label for="journal-q-${idx}" class="block font-serif text-lg sm:text-xl font-semibold text-ink-900 leading-snug">
+                        <span class="font-hand text-2xl text-bordeaux-700 mr-1.5">${idx + 1}.</span> ${escapeHtml(qText)}
+                    </label>
+                    <textarea 
+                        id="journal-q-${idx}" 
+                        rows="4" 
+                        oninput="handleDraftTyping()"
+                        placeholder="Écris librement sur les lignes..."
+                        class="w-full lined-textarea font-serif text-base text-ink-900 placeholder-ink-500/50 outline-none resize-y"
+                    >${escapeHtml(savedDraftAnswers[idx] || '')}</textarea>
+                </div>
+            `).join('');
+
+            document.getElementById('free-thoughts-input').value = journalData.draftPage.freeThoughts || '';
+            updateTotalWordCount();
+
+            if (persistDraftState) {
+                saveJournalData();
+            }
+
+            document.getElementById('checkin-panel').classList.add('hidden');
+            document.getElementById('writing-page-panel').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleDraftTyping() {
+            updateTotalWordCount();
+
+            const answersMap = {};
+            activeQuestionsToday.forEach((_, idx) => {
+                const el = document.getElementById(`journal-q-${idx}`);
+                if (el) answersMap[idx] = el.value;
+            });
+
+            journalData.draftPage = {
+                isWriting: true,
+                emotionState: journalData.draftCheckin.emotionState || 'manque',
+                sticker: selectedStickerToday,
+                answers: answersMap,
+                freeThoughts: document.getElementById('free-thoughts-input').value || ''
+            };
+
+            clearTimeout(autosaveTimer);
+            autosaveTimer = setTimeout(() => {
+                saveJournalData();
+            }, 250);
+        }
+
+        function backToCheckin() {
+            journalData.draftPage.isWriting = false;
+            saveJournalData();
+            document.getElementById('writing-page-panel').classList.add('hidden');
+            document.getElementById('checkin-panel').classList.remove('hidden');
+        }
+
+        function updateTotalWordCount() {
+            let fullText = document.getElementById('free-thoughts-input').value || '';
+            activeQuestionsToday.forEach((_, idx) => {
+                const el = document.getElementById(`journal-q-${idx}`);
+                if (el) fullText += ' ' + el.value;
+            });
+
+            const words = fullText.trim().split(/\s+/).filter(Boolean).length;
+            const label = words <= 1 ? `${words} mot déposé sur le papier` : `${words} mots déposés sur le papier`;
+            document.getElementById('word-count-display').textContent = label;
+        }
+
+        function sealJournalPage() {
+            const answers = activeQuestionsToday.map((qText, idx) => {
+                const el = document.getElementById(`journal-q-${idx}`);
+                return {
+                    q: qText,
+                    a: el ? el.value.trim() : ''
+                };
+            });
+
+            const freeThoughts = document.getElementById('free-thoughts-input').value.trim();
+            const hasContent = answers.some(item => item.a.length > 0) || freeThoughts.length > 0;
+
+            if (!hasContent) {
+                showToast("Écris au moins quelques mots avant de sceller ta page ✨");
+                return;
+            }
+
+            const now = new Date();
+            const dateDisplay = now.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+            const previousChapter = computeCurrentChapter();
+
+            const newEntry = {
+                id: 'entry_' + Date.now(),
+                dateISO: now.toISOString(),
+                dateDisplay: dateDisplay,
+                chapter: previousChapter,
+                moodScore: journalData.draftCheckin.moodScore,
+                emotionState: journalData.draftCheckin.emotionState,
+                sticker: selectedStickerToday,
+                answers: answers,
+                freeThoughts: freeThoughts
+            };
+
+            journalData.entries.push(newEntry);
+
+            // Réinitialiser le brouillon maintenant que la page est archivée
+            journalData.draftPage = {
+                isWriting: false,
+                emotionState: journalData.draftCheckin.emotionState,
+                sticker: '🕯️',
+                answers: {},
+                freeThoughts: ''
+            };
+            saveJournalData();
+
+            const newChapter = computeCurrentChapter();
+            if (newChapter > previousChapter) {
+                showToast(`🎉 Page enregistrée ! Tu débloques le ${CHAPTERS[newChapter - 1].name}.`);
+            } else {
+                showToast("🕯️ Ta page a été archivée avec soin dans ton carnet.");
+            }
+
+            backToCheckin();
+            refreshCheckinCover();
+            switchTab('history');
+        }
+
+        /**
+         * Navigation entre les 4 onglets latéraux façon agenda secret
+         */
+        function switchTab(tabName) {
+            const views = ['today', 'history', 'evolution', 'sos'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            const inactiveStyles = {
+                today: 'bg-bordeaux-700 text-gold-200 hover:bg-bordeaux-600',
+                history: 'bg-honey-600 text-parchment-50 hover:bg-honey-500',
+                evolution: 'bg-plum-600 text-parchment-50 hover:bg-plum-500',
+                sos: 'bg-terracotta-600 text-parchment-50 hover:bg-terracotta-500'
+            };
+
+            Object.keys(inactiveStyles).forEach(key => {
+                const el = document.getElementById(`tab-${key}`);
+                const isActive = key === tabName;
+                const extraMargin = key === 'sos' ? 'md:mt-4' : '';
+
+                el.className = `side-tab group px-3.5 py-2.5 md:px-3.5 md:py-5 rounded-b-2xl md:rounded-bl-none md:rounded-r-2xl font-serif font-semibold text-xs sm:text-sm transition-all flex md:flex-col items-center justify-center gap-1.5 shadow-md cursor-pointer ${extraMargin} ${
+                    isActive
+                    ? 'bg-parchment-100 text-bordeaux-800 border-b-4 md:border-b-0 md:border-r-4 border-bordeaux-700 md:translate-x-1'
+                    : inactiveStyles[key]
+                }`;
+            });
+
+            if (tabName === 'history') renderHistoryView();
+            if (tabName === 'evolution') renderEvolutionView();
+            if (tabName === 'sos') renderSosReminder();
+        }
+
+        function updateTabCounts() {
+            document.getElementById('tab-count-pages').textContent = journalData.entries.length;
+        }
+
+        function renderHistoryView() {
+            const container = document.getElementById('history-list-container');
+            const exportBtn = document.getElementById('btn-export-journal');
+
+            if (journalData.entries.length === 0) {
+                exportBtn.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-14 px-4 bg-parchment-50 rounded-2xl border border-dashed border-parchment-300 space-y-3">
+                        <p class="text-3xl">📖</p>
+                        <h3 class="font-serif text-xl font-semibold text-ink-900">Ton carnet attend sa première page</h3>
+                        <p class="text-sm text-ink-500 max-w-md mx-auto">
+                            Commence par le check-in émotionnel sur l'onglet « Page du jour » pour débloquer tes premières questions personnalisées.
+                        </p>
+                        <button onclick="switchTab('today')" class="mt-2 px-5 py-2.5 rounded-xl bg-bordeaux-700 text-gold-200 text-xs font-semibold hover:bg-bordeaux-800 transition-colors cursor-pointer">
+                            Écrire ma première page
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            exportBtn.classList.remove('hidden');
+            const moodEmojis = ["", "🌧️ Très lourd", "🌥️ Fragile", "🍂 En chemin", "🌤️ Apaisée", "☀️ Lumineuse"];
+            const reversed = [...journalData.entries].map((entry, index) => ({ ...entry, pageNum: index + 1 })).reverse();
+
+            container.innerHTML = reversed.map(entry => {
+                const em = EMOTION_META[entry.emotionState] || { icon: "📝", label: "Réflexion" };
+                const chap = CHAPTERS.find(c => c.id === entry.chapter) || CHAPTERS[0];
+                const sticker = entry.sticker || '🕯️';
+
+                return `
+                    <article class="bg-parchment-50 rounded-2xl p-5 sm:p-7 border border-parchment-300 shadow-xs space-y-5 relative">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-parchment-200 pb-3.5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-full bg-honey-100 border border-gold-400/40 flex items-center justify-center text-xl shadow-2xs" title="Tampon du jour">${sticker}</span>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-bordeaux-700">Page n°${entry.pageNum} • ${chap.short}</span>
+                                    <h3 class="font-hand text-2xl sm:text-3xl font-bold text-ink-900">${escapeHtml(entry.dateDisplay)}</h3>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-parchment-200 text-xs font-semibold text-ink-700">
+                                    ${moodEmojis[entry.moodScore] || ''}
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-honey-100 text-xs font-semibold text-honey-600">
+                                    ${em.icon} ${em.label}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 journal-margin-line pl-4">
+                            ${entry.answers.filter(a => a.a).map(item => `
+                                <div class="space-y-1">
+                                    <p class="font-serif text-sm font-semibold text-ink-700">${escapeHtml(item.q)}</p>
+                                    <p class="font-serif text-base text-ink-900 whitespace-pre-line leading-relaxed bg-parchment-100/90 p-3.5 rounded-xl border border-parchment-200">${escapeHtml(item.a)}</p>
+                                </div>
+                            `).join('')}
+
+                            ${entry.freeThoughts ? `
+                                <div class="pt-2 space-y-1">
+                                    <p class="font-hand text-xl text-terracotta-600 font-semibold">Pensées en vrac / Ce que je ne lui dirai jamais :</p>
+                                    <p class="font-serif italic text-sm sm:text-base text-ink-900 whitespace-pre-line bg-terracotta-100/40 p-3.5 rounded-xl border border-terracotta-500/20">${escapeHtml(entry.freeThoughts)}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderEvolutionView() {
+            const currentChap = computeCurrentChapter();
+            
+            const roadmapEl = document.getElementById('chapters-roadmap');
+            roadmapEl.innerHTML = CHAPTERS.map(chap => {
+                const isUnlocked = chap.id <= currentChap;
+                const isCurrent = chap.id === currentChap;
+                return `
+                    <div class="p-4 rounded-2xl border transition-all ${
+                        isCurrent 
+                        ? 'bg-parchment-50 border-bordeaux-600 ring-2 ring-bordeaux-600/15 shadow-xs' 
+                        : isUnlocked 
+                            ? 'bg-honey-100/55 border-gold-500/35' 
+                            : 'bg-parchment-200/45 border-parchment-300 opacity-60'
+                    }">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold uppercase tracking-wider ${isUnlocked ? 'text-bordeaux-700' : 'text-ink-500'}">
+                                ${isUnlocked ? (isCurrent ? '✨ En cours' : '✓ Débloqué') : '🔒 À venir'}
+                            </span>
+                            <span class="font-display font-bold text-sm text-ink-700">0${chap.id}</span>
+                        </div>
+                        <h4 class="font-serif font-semibold text-sm text-ink-900 mb-1">${chap.name}</h4>
+                        <p class="text-xs text-ink-500 leading-relaxed">${chap.desc}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const chartEl = document.getElementById('mood-chart-container');
+            const avgBadge = document.getElementById('avg-mood-badge');
+
+            if (journalData.entries.length === 0) {
+                avgBadge.textContent = "Aucune page encore";
+                chartEl.innerHTML = `<p class="text-sm text-ink-500 italic mx-auto my-auto">Écris ta première page pour voir apparaître la courbe de ton évolution.</p>`;
+            } else {
+                const avg = (journalData.entries.reduce((s, e) => s + e.moodScore, 0) / journalData.entries.length).toFixed(1);
+                avgBadge.textContent = `Humeur moyenne : ${avg} / 5`;
+
+                const scoreIcons = ["", "🌧️", "🌥️", "🍂", "🌤️", "☀️"];
+                const barColors = ["", "bg-bordeaux-700", "bg-terracotta-500", "bg-honey-500", "bg-gold-500", "bg-pine-600"];
+
+                chartEl.innerHTML = journalData.entries.map((entry, idx) => {
+                    const heightPct = entry.moodScore * 20;
+                    return `
+                        <div class="flex flex-col items-center gap-1.5 min-w-[54px] flex-1">
+                            <span class="text-base">${scoreIcons[entry.moodScore]}</span>
+                            <div class="w-8 sm:w-10 h-28 bg-parchment-200 rounded-xl flex items-end p-1">
+                                <div class="w-full rounded-lg ${barColors[entry.moodScore]} transition-all duration-500" style="height: ${heightPct}%"></div>
+                            </div>
+                            <span class="text-[11px] font-semibold text-ink-700">P.${idx + 1}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const allCorpus = journalData.entries.map(e => 
+                e.answers.map(x => x.a).join(" ") + " " + (e.freeThoughts || "")
+            ).join(" ");
+
+            const detectedPain = KEYWORD_THEMES.filter(t => t.regex.test(allCorpus));
+            const detectedPeace = PEACE_KEYWORDS.filter(t => t.regex.test(allCorpus));
+
+            const painContainer = document.getElementById('pain-keywords-cloud');
+            painContainer.innerHTML = detectedPain.length > 0
+                ? detectedPain.map(t => `<span class="px-3 py-1 rounded-full bg-white/85 border border-terracotta-500/25 text-xs font-medium text-terracotta-600">${t.painLabel}</span>`).join('')
+                : `<span class="text-xs text-ink-500 italic">Les thèmes exprimés dans tes pages apparaîtront ici.</span>`;
+
+            const peaceContainer = document.getElementById('peace-keywords-cloud');
+            peaceContainer.innerHTML = detectedPeace.length > 0
+                ? detectedPeace.map(t => `<span class="px-3 py-1 rounded-full bg-white/85 border border-pine-600/30 text-xs font-semibold text-pine-700">✨ ${t.label}</span>`).join('')
+                : `<span class="text-xs text-ink-500 italic">Tes mots de force et d'apaisement grandiront au fil des pages.</span>`;
+        }
+
+        function renderSosReminder() {
+            const reminderEl = document.getElementById('sos-self-reminder');
+            for (let i = journalData.entries.length - 1; i >= 0; i--) {
+                const validAns = journalData.entries[i].answers.find(a => a.a && a.a.length > 25);
+                if (validAns) {
+                    reminderEl.textContent = `Le ${journalData.entries[i].dateDisplay}, tu écrivais : « ${validAns.a.slice(0, 180)}${validAns.a.length > 180 ? '...' : ''} »`;
+                    return;
+                }
+            }
+        }
+
+        function triggerSosBreathing() {
+            clearInterval(sosInterval);
+            const circle = document.getElementById('sos-circle');
+            const timerText = document.getElementById('sos-timer-text');
+            const hint = document.getElementById('sos-breath-hint');
+            const btn = document.getElementById('sos-breath-btn');
+
+            let sec = 20;
+            circle.classList.add('sos-breathing');
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            sosInterval = setInterval(() => {
+                sec--;
+                timerText.textContent = `${sec}s`;
+                hint.textContent = sec % 8 >= 4 ? "Inspire lentement par le nez..." : "Expire doucement par la bouche...";
+
+                if (sec <= 0) {
+                    clearInterval(sosInterval);
+                    circle.classList.remove('sos-breathing');
+                    timerText.textContent = "✓";
+                    hint.textContent = "La vague est passée. Tu es en sécurité avec toi-même.";
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50');
+                    btn.textContent = "Recommencer (20s)";
+                }
+            }, 1000);
+        }
+
+        function burnUnsentLetter() {
+            const textarea = document.getElementById('sos-unsent-letter');
+            if (!textarea.value.trim()) {
+                showToast("Écris d'abord ce que tu ressens avant de le brûler symboliquement.");
+                return;
+            }
+            textarea.style.transition = "all 0.6s ease";
+            textarea.style.opacity = "0";
+            textarea.style.transform = "scale(0.96)";
+            setTimeout(() => {
+                textarea.value = "";
+                textarea.style.opacity = "1";
+                textarea.style.transform = "scale(1)";
+                showToast("🔥 Message réduit en cendres. Ton silence radio est préservé !");
+            }, 600);
+        }
+
+        function copyAllEntries() {
+            const owner = journalData.ownerName ? ` DE ${journalData.ownerName.toUpperCase()}` : '';
+            let text = `MON CARNET DE GUÉRISON${owner}\n==============================\n\n`;
+            journalData.entries.forEach((e, idx) => {
+                text += `${e.sticker || '🕯️'} PAGE ${idx + 1} — ${e.dateDisplay} (Humeur : ${e.moodScore}/5)\n`;
+                e.answers.forEach(item => {
+                    if (item.a) text += `• ${item.q}\n  ${item.a}\n\n`;
+                });
+                if (e.freeThoughts) text += `Pensées en vrac : ${e.freeThoughts}\n`;
+                text += "--------------------------------------------------\n\n";
+            });
+
+            const tmp = document.createElement('textarea');
+            tmp.value = text;
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            try {
+                document.execCommand('copy');
+                showToast("📋 L'intégralité de ton carnet a été copiée.");
+            } catch (err) {
+                showToast("Copie impossible dans ce navigateur.");
+            } finally {
+                document.body.removeChild(tmp);
+            }
+        }
+
+        function askResetJournal() {
+            const zone = document.getElementById('footer-reset-zone');
+            zone.innerHTML = `
+                <span class="font-semibold text-gold-300 mr-1">Tout effacer ?</span>
+                <button onclick="confirmResetJournal()" class="px-2.5 py-1 rounded bg-terracotta-600 text-white font-semibold mr-1 cursor-pointer">Oui</button>
+                <button onclick="cancelResetJournal()" class="px-2.5 py-1 rounded bg-bordeaux-700 text-gold-200 font-semibold cursor-pointer">Non</button>
+            `;
+        }
+
+        function cancelResetJournal() {
+            document.getElementById('footer-reset-zone').innerHTML = `
+                <button onclick="askResetJournal()" class="text-gold-300/80 hover:text-gold-200 underline cursor-pointer">Effacer le carnet</button>
+            `;
+        }
+
+        function confirmResetJournal() {
+            journalData.entries = [];
+            journalData.draftCheckin = { moodScore: 2, emotionState: 'manque' };
+            journalData.draftPage = { isWriting: false, emotionState: 'manque', sticker: '🕯️', answers: {}, freeThoughts: '' };
+            localStorage.removeItem(STORAGE_KEY);
+            cancelResetJournal();
+            updateTabCounts();
+            backToCheckin();
+            refreshCheckinCover();
+            refreshCoverAndOwner();
+            switchTab('today');
+            showToast("Ton carnet est redevenu vierge.");
+        }
+
+        /**
+         * Coffre de sauvegarde manuelle (secours pour navigateurs privés / iFrames)
+         */
+        function openBackupModal() {
+            document.getElementById('backup-modal').classList.remove('hidden');
+        }
+
+        function closeBackupModal() {
+            document.getElementById('backup-modal').classList.add('hidden');
+        }
+
+        function downloadBackupFile() {
+            const blob = new Blob([JSON.stringify(journalData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mon-carnet-guerison-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("📥 Fichier de sauvegarde téléchargé.");
+        }
+
+        function restoreBackupFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && Array.isArray(imported.entries)) {
+                        journalData = imported;
+                        saveJournalData();
+                        refreshCoverAndOwner();
+                        refreshCheckinCover();
+                        closeBackupModal();
+                        showToast("✨ Carnet restauré avec succès !");
+                        switchTab('history');
+                    } else {
+                        showToast("Ce fichier ne semble pas être un carnet valide.");
+                    }
+                } catch (err) {
+                    showToast("Impossible de lire ce fichier de sauvegarde.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-bordeaux-900 text-gold-200 text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-xl border border-gold-400/40 page-turn pointer-events-auto";
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
